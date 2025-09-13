@@ -1,0 +1,8 @@
+[Unit]
+Description=VSOCK proxy socket for port %i
+
+[Socket]
+ListenStream=vsock::%i
+
+[Install]
+WantedBy=sockets.target

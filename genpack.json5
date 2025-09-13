@@ -1,0 +1,11 @@
+{
+    packages: [
+        "genpack/paravirt",
+        "www-servers/apache"
+    ],
+    setup_commands: [
+        "sed -i 's/-D SSL //' /etc/conf.d/apache2",
+        "mkdir -p /var/www/localhost/htdocs && echo '<html><body><h1>It works from Genpack!</h1></body></html>' > /var/www/localhost/htdocs/index.html",
+    ],
+    services: ["apache2","vsock-proxy@80.socket"]
+}
